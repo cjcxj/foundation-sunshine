@@ -1503,6 +1503,7 @@ namespace platf {
       // 再注入一帧 CANCEL（CANCELED，不含 CONFIDENCE）抬起全部触点。
       for (UINT32 i = 0; i < raw->activeTouchpadSlots; i++) {
         populate_touchpad_pointer_info(raw->touchpadInfo[i].touchInfo.pointerInfo, LI_TOUCH_EVENT_CANCEL_ALL, 0.0f, 0.0f, raw->touchpadWidthHimetric, raw->touchpadHeightHimetric);
+        raw->touchpadInfo[i].touchInfo.pointerInfo.ButtonChangeType = POINTER_CHANGE_NONE;
         raw->touchpadInfo[i].touchInfo.touchMask = TOUCH_MASK_NONE;
       }
       update_touchpad_frame_timestamps(raw);
@@ -1756,6 +1757,9 @@ namespace platf {
     }
 
     if (hasCancelAll) {
+      for (UINT32 i = 0; i < raw->activeTouchpadSlots; i++) {
+        update_touchpad_button_state(raw->touchpadInfo[i].touchInfo.pointerInfo, touchpad.buttonState);
+      }
       cancel_all_active_touchpad(raw);
       return;
     }
